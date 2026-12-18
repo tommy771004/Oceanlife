@@ -1,0 +1,116 @@
+<main class="relative w-screen h-screen overflow-hidden bg-[#061019]">
+  <!-- Isolated full-bleed 3D WebGPU / WebGL2 viewport (zero Three.js) -->
+  <canvas
+    #oceanCanvas
+    data-testid="ocean-canvas"
+    class="block w-full h-full cursor-crosshair touch-none"
+    (pointerdown)="onCanvasPointerDown($event)"
+    (pointerup)="onCanvasPointerUp($event)"
+  ></canvas>
+
+  @if (initError()) {
+    <div class="fixed inset-0 z-40 flex items-center justify-center p-6 bg-[#061019] text-center">
+      <div class="max-w-md rounded-xl bg-[#0c1d2c] border border-[#e05246]/45 p-6">
+        <h1 class="text-lg font-bold text-[#ff8a80]">3D 渲染初始化失敗</h1>
+        <p class="mt-2 text-sm text-[#c8dae6]">{{ initError() }}</p>
+      </div>
+    </div>
+  }
+
+  <!-- Immersive First-Person Lens Effects -->
+  @if (snap().phase === 'playing') {
+    <app-lens-effects
+      [lensRain]="snap().lensRain"
+      [lensSplash]="snap().lensSplash"
+      [lensDamage]="snap().lensDamage"
+      [lensVitalBlur]="snap().lensVitalBlur"
+      [lensLightning]="snap().lensLightning"
+      [lowHpHeartbeat]="snap().lowHpHeartbeat"
+      [upgradeFlash]="snap().upgradeFlash"
+      [cloudDensity]="snap().cloudDensity"
+      [acidRain]="snap().acidRainActive"
+    />
+  }
+
+  <!-- Title Screen (Live 3D Ocean Camera Tour behind bespoke SVG lockup) -->
+  @if (snap().phase === 'title') {
+    <app-title-overlay
+      [hasSavedGame]="snap().hasSavedGame"
+      [rendererKind]="snap().rendererKind"
+      (startNew)="startNew()"
+      (continueGame)="continueGame()"
+    />
+  }
+
+  <!-- Minimal World-Matched Playing HUD & Mobile Controls -->
+  @if (snap().phase === 'playing') {
+    <app-game-hud
+      [snap]="snap()"
+      (selectTool)="selectTool($event)"
+      (cycleTool)="cycleTool()"
+      (openCrafting)="openCrafting()"
+      (toggleGyro)="toggleGyro()"
+      (toggleMute)="toggleMute()"
+      (pauseRequested)="pauseGame()"
+      (helmToggled)="toggleHelm()"
+      (searchlightToggled)="toggleSearchlight()"
+      (throttlePresetSelected)="setThrottle($event)"
+      (altitudePresetSelected)="setAltitudePreset($event)"
+      (altitudeNudged)="nudgeAltitude($event)"
+      (overlookToggled)="toggleOverlook()"
+      (turretsToggled)="toggleTurrets()"
+      (primaryDown)="onPrimaryDown()"
+      (primaryUp)="onPrimaryUp()"
+      (interact)="triggerInteract()"
+      (consume)="consumeItem($event)"
+      (moveJoystick)="onMoveJoystick($event)"
+    />
+  }
+
+  <!-- Inventory & Crafting / Vessel Evolution Ruggedized Tablet (Smooth scale/fade enter & exit) -->
+  @if (craftingMounted()) {
+    <app-crafting-modal
+      [inventory]="snap().inventory"
+      [progress]="snap().progress"
+      [exiting]="craftingExiting()"
+      (craft)="craftRecipe($event)"
+      (consume)="consumeItem($event)"
+      (closeModal)="closeCrafting()"
+      (uiSound)="onUiSound($event)"
+    />
+  }
+
+  <!-- Crafting & Evolution Success Popup (Smooth scale & fade-in/out above tablet & HUD) -->
+  @if (snap().phase === 'playing' && activeCraftNotice()) {
+    <app-craft-success-popup
+      [notice]="activeCraftNotice()"
+      [leaving]="craftNoticeLeaving()"
+      (dismiss)="dismissCraftNotice()"
+    />
+  }
+
+  <!-- Pause & Settings Modal -->
+  @if (snap().phase === 'paused') {
+    <app-pause-modal
+      [snap]="snap()"
+      [exportedCode]="exportedSaveCode()"
+      (resumeRequested)="resumeGame()"
+      (restart)="startNew()"
+      (toTitle)="returnToTitle()"
+      (setQuality)="setQuality($event)"
+      (setLayout)="setLayout($event)"
+      (toggleGyro)="toggleGyro()"
+      (exportSave)="exportSave()"
+      (importSave)="importSave($event)"
+    />
+  }
+
+  <!-- Game Over Modal -->
+  @if (snap().phase === 'gameover') {
+    <app-gameover-modal
+      [snap]="snap()"
+      (respawn)="respawnOnRaft()"
+      (restart)="startNew()"
+    />
+  }
+</main>

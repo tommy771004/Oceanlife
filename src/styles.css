@@ -1,0 +1,241 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  app-root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #061019;
+    color: #e7edf2;
+    font-family: 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior: none;
+  }
+}
+
+.font-display {
+  font-family: 'Barlow Condensed', 'Noto Sans TC', sans-serif;
+}
+
+.font-mono-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.hud-text-shadow {
+  text-shadow: 0 1px 4px rgba(3, 10, 18, 0.92), 0 0 12px rgba(3, 10, 18, 0.65);
+}
+
+.hud-stroke {
+  paint-order: stroke fill;
+  -webkit-text-stroke: 2px rgba(5, 14, 24, 0.85);
+}
+
+@keyframes heartbeat-pulse {
+  0%, 100% { opacity: 0.25; }
+  25% { opacity: 0.72; }
+  45% { opacity: 0.35; }
+  65% { opacity: 0.62; }
+}
+
+.animate-heartbeat {
+  animation: heartbeat-pulse 1.15s ease-in-out infinite;
+}
+
+/* Hotbar tactile slot animations (GPU-composited transform + opacity only) */
+@keyframes hotbar-slot-pop {
+  0% {
+    transform: scale(0.92) translateY(0);
+  }
+  55% {
+    transform: scale(1.11) translateY(-3px);
+  }
+  100% {
+    transform: scale(1.07) translateY(-2px);
+  }
+}
+
+@keyframes hotbar-slot-enter {
+  0% {
+    opacity: 0;
+    transform: scale(0.82) translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes hotbar-label-in {
+  0% {
+    opacity: 0;
+    transform: translateY(5px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-hotbar-slot-pop {
+  animation: hotbar-slot-pop 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-hotbar-slot-enter {
+  animation: hotbar-slot-enter 200ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.animate-hotbar-label-in {
+  animation: hotbar-label-in 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Crafting success popup enter / exit animations */
+@keyframes craft-popup-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.86) translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes craft-popup-out {
+  0% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.91) translateY(-8px);
+  }
+}
+
+@keyframes craft-timer-drain {
+  0% {
+    transform: scaleX(1);
+  }
+  100% {
+    transform: scaleX(0);
+  }
+}
+
+.animate-craft-popup-in {
+  animation: craft-popup-in 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-craft-popup-out {
+  animation: craft-popup-out 200ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+.animate-craft-timer {
+  transform-origin: left center;
+  animation: craft-timer-drain var(--craft-duration, 2400ms) linear forwards;
+}
+
+/* Ruggedized crafting tablet enter / exit animations */
+@keyframes modal-backdrop-in {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes modal-backdrop-out {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes tablet-chassis-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.93) translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes tablet-chassis-out {
+  0% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.95) translateY(10px);
+  }
+}
+
+@keyframes glove-rise-in {
+  0% {
+    opacity: 0;
+    transform: translateY(34px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes glove-rise-out {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(28px) scale(0.97);
+  }
+}
+
+.animate-backdrop-in {
+  animation: modal-backdrop-in 180ms ease-out both;
+}
+
+.animate-backdrop-out {
+  animation: modal-backdrop-out 170ms ease-in both;
+}
+
+.animate-tablet-in {
+  animation: tablet-chassis-in 210ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-tablet-out {
+  animation: tablet-chassis-out 170ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+.animate-glove-in {
+  animation: glove-rise-in 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-glove-out {
+  animation: glove-rise-out 170ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hotbar-slot-pop,
+  .animate-hotbar-slot-enter,
+  .animate-hotbar-label-in,
+  .animate-craft-popup-in,
+  .animate-craft-popup-out,
+  .animate-backdrop-in,
+  .animate-backdrop-out,
+  .animate-tablet-in,
+  .animate-tablet-out,
+  .animate-glove-in,
+  .animate-glove-out {
+    animation-duration: 1ms !important;
+  }
+}
+
+/* Dev-only programmatic Look-Dev capture toggle (no player-visible UI) */
+body.lookdev-hide-hud app-game-hud,
+body.lookdev-hide-hud app-lens-effects,
+body.lookdev-hide-hud app-title-overlay {
+  display: none !important;
+}
